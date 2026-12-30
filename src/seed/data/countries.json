@@ -1,0 +1,17 @@
+[
+  { "name": "India", "code": "IN", "flag": "🇮🇳" },
+  { "name": "United States", "code": "US", "flag": "🇺🇸" },
+  { "name": "United Kingdom", "code": "UK", "flag": "🇬🇧" },
+  { "name": "Canada", "code": "CA", "flag": "🇨🇦" },
+  { "name": "Australia", "code": "AU", "flag": "🇦🇺" },
+  { "name": "Germany", "code": "DE", "flag": "🇩🇪" },
+  { "name": "France", "code": "FR", "flag": "🇫🇷" },
+  { "name": "Japan", "code": "JP", "flag": "🇯🇵" },
+  { "name": "Brazil", "code": "BR", "flag": "🇧🇷" },
+  { "name": "Italy", "code": "IT", "flag": "🇮🇹" },
+  { "name": "Spain", "code": "ES", "flag": "🇪🇸" },
+  { "name": "Mexico", "code": "MX", "flag": "🇲🇽" },
+  { "name": "UAE", "code": "AE", "flag": "🇦🇪" },
+  { "name": "Saudi Arabia", "code": "SA", "flag": "🇸🇦" },
+  { "name": "Singapore", "code": "SG", "flag": "🇸🇬" }
+]

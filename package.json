@@ -1,0 +1,46 @@
+{
+  "name": "rwa-backend",
+  "version": "1.0.0",
+  "description": "rwa-backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "worker:email": "node src/workers/emailWorker.js",
+    "test": "jest --verbose --forceExit",
+    "test:blockchain": "jest --verbose --forceExit src/blockchain/__tests__"
+  },
+  "jest": {
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.939.0",
+    "@aws-sdk/s3-request-presigner": "^3.939.0",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^5.76.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.15.0",
+    "express": "^5.1.0",
+    "ioredis": "^5.10.1",
+    "joi": "^18.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.3",
+    "multer": "^2.0.2",
+    "multer-s3": "^3.0.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^7.0.10",
+    "redis": "^5.9.0",
+    "stripe": "^22.1.0"
+  },
+  "devDependencies": {
+    "hardhat": "^2.28.6",
+    "jest": "^30.3.0"
+  }
+}

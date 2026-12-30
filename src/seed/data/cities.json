@@ -1,0 +1,688 @@
+{
+  "Andhra Pradesh": [
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Kurnool",
+    "Tirupati",
+    "Rajahmundry"
+  ],
+  "Arunachal Pradesh": [
+    "Itanagar",
+    "Naharlagun",
+    "Pasighat",
+    "Tawang",
+    "Ziro",
+    "Bomdila"
+  ],
+  "Assam": [
+    "Guwahati",
+    "Silchar",
+    "Dibrugarh",
+    "Jorhat",
+    "Nagaon",
+    "Tinsukia",
+    "Tezpur"
+  ],
+  "Bihar": [
+    "Patna",
+    "Gaya",
+    "Bhagalpur",
+    "Muzaffarpur",
+    "Purnia",
+    "Darbhanga",
+    "Bihar Sharif"
+  ],
+  "Chhattisgarh": [
+    "Raipur",
+    "Bhilai",
+    "Bilaspur",
+    "Korba",
+    "Durg",
+    "Rajnandgaon",
+    "Jagdalpur"
+  ],
+  "Goa": ["Panaji", "Vasco da Gama", "Margao", "Mapusa", "Ponda", "Bicholim"],
+  "Gujarat": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Bhavnagar",
+    "Jamnagar",
+    "Gandhinagar"
+  ],
+  "Haryana": [
+    "Gurgaon",
+    "Faridabad",
+    "Panipat",
+    "Ambala",
+    "Karnal",
+    "Hisar",
+    "Rohtak"
+  ],
+  "Himachal Pradesh": [
+    "Shimla",
+    "Dharamshala",
+    "Solan",
+    "Mandi",
+    "Kullu",
+    "Manali",
+    "Hamirpur"
+  ],
+  "Jharkhand": [
+    "Ranchi",
+    "Jamshedpur",
+    "Dhanbad",
+    "Bokaro",
+    "Deoghar",
+    "Hazaribagh",
+    "Giridih"
+  ],
+  "Karnataka": [
+    "Bangalore",
+    "Mysore",
+    "Mangalore",
+    "Hubli",
+    "Belgaum",
+    "Gulbarga",
+    "Shimoga"
+  ],
+  "Kerala": [
+    "Thiruvananthapuram",
+    "Kochi",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam",
+    "Palakkad",
+    "Kannur"
+  ],
+  "Madhya Pradesh": [
+    "Bhopal",
+    "Indore",
+    "Jabalpur",
+    "Gwalior",
+    "Ujjain",
+    "Sagar",
+    "Ratlam"
+  ],
+  "Maharashtra": [
+    "Mumbai",
+    "Pune",
+    "Nagpur",
+    "Nashik",
+    "Aurangabad",
+    "Thane",
+    "Solapur",
+    "Kolhapur"
+  ],
+  "Manipur": [
+    "Imphal",
+    "Thoubal",
+    "Bishnupur",
+    "Churachandpur",
+    "Kakching",
+    "Ukhrul"
+  ],
+  "Meghalaya": [
+    "Shillong",
+    "Tura",
+    "Jowai",
+    "Nongstoin",
+    "Baghmara",
+    "Williamnagar"
+  ],
+  "Mizoram": [
+    "Aizawl",
+    "Lunglei",
+    "Champhai",
+    "Serchhip",
+    "Kolasib",
+    "Lawngtlai"
+  ],
+  "Nagaland": [
+    "Kohima",
+    "Dimapur",
+    "Mokokchung",
+    "Tuensang",
+    "Wokha",
+    "Zunheboto"
+  ],
+  "Odisha": [
+    "Bhubaneswar",
+    "Cuttack",
+    "Rourkela",
+    "Berhampur",
+    "Sambalpur",
+    "Puri",
+    "Balasore"
+  ],
+  "Punjab": [
+    "Chandigarh",
+    "Amritsar",
+    "Ludhiana",
+    "Jalandhar",
+    "Patiala",
+    "Bathinda",
+    "Mohali"
+  ],
+  "Rajasthan": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Bikaner",
+    "Ajmer",
+    "Jaisalmer"
+  ],
+  "Sikkim": ["Gangtok", "Namchi", "Gyalshing", "Mangan", "Rangpo", "Jorethang"],
+  "Tamil Nadu": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli",
+    "Erode"
+  ],
+  "Telangana": [
+    "Hyderabad",
+    "Warangal",
+    "Nizamabad",
+    "Khammam",
+    "Karimnagar",
+    "Mahbubnagar"
+  ],
+  "Tripura": [
+    "Agartala",
+    "Dharmanagar",
+    "Udaipur",
+    "Kailasahar",
+    "Belonia",
+    "Ambassa"
+  ],
+  "Uttar Pradesh": [
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Meerut",
+    "Allahabad",
+    "Ghaziabad",
+    "Noida"
+  ],
+  "Uttarakhand": [
+    "Dehradun",
+    "Haridwar",
+    "Roorkee",
+    "Haldwani",
+    "Rudrapur",
+    "Rishikesh",
+    "Nainital"
+  ],
+  "West Bengal": [
+    "Kolkata",
+    "Howrah",
+    "Durgapur",
+    "Asansol",
+    "Siliguri",
+    "Darjeeling"
+  ],
+  "Delhi": [
+    "New Delhi",
+    "Old Delhi",
+    "Dwarka",
+    "Rohini",
+    "Najafgarh",
+    "Vasant Kunj"
+  ],
+  "Jammu and Kashmir": [
+    "Srinagar",
+    "Jammu",
+    "Anantnag",
+    "Baramulla",
+    "Udhampur",
+    "Kathua",
+    "Poonch"
+  ],
+
+  "California": [
+    "Los Angeles",
+    "San Francisco",
+    "San Diego",
+    "Sacramento",
+    "San Jose",
+    "Fresno",
+    "Oakland"
+  ],
+  "Texas": [
+    "Houston",
+    "Dallas",
+    "Austin",
+    "San Antonio",
+    "Fort Worth",
+    "El Paso",
+    "Arlington"
+  ],
+  "Florida": [
+    "Miami",
+    "Orlando",
+    "Tampa",
+    "Jacksonville",
+    "Fort Lauderdale",
+    "Tallahassee"
+  ],
+  "New York": [
+    "New York City",
+    "Buffalo",
+    "Rochester",
+    "Albany",
+    "Syracuse",
+    "Yonkers"
+  ],
+  "Illinois": [
+    "Chicago",
+    "Aurora",
+    "Naperville",
+    "Joliet",
+    "Rockford",
+    "Springfield"
+  ],
+  "Pennsylvania": [
+    "Philadelphia",
+    "Pittsburgh",
+    "Allentown",
+    "Erie",
+    "Harrisburg"
+  ],
+
+  "England": [
+    "London",
+    "Manchester",
+    "Birmingham",
+    "Liverpool",
+    "Leeds",
+    "Newcastle",
+    "Sheffield"
+  ],
+  "Scotland": [
+    "Edinburgh",
+    "Glasgow",
+    "Aberdeen",
+    "Dundee",
+    "Inverness",
+    "Stirling"
+  ],
+  "Wales": ["Cardiff", "Swansea", "Newport", "Wrexham", "Barry", "Bangor"],
+  "Northern Ireland": [
+    "Belfast",
+    "Derry",
+    "Lisburn",
+    "Newry",
+    "Armagh",
+    "Bangor"
+  ],
+
+  "Ontario": [
+    "Toronto",
+    "Ottawa",
+    "Mississauga",
+    "Hamilton",
+    "Brampton",
+    "London",
+    "Markham"
+  ],
+  "Quebec": [
+    "Montreal",
+    "Quebec City",
+    "Laval",
+    "Gatineau",
+    "Longueuil",
+    "Sherbrooke"
+  ],
+  "British Columbia": [
+    "Vancouver",
+    "Victoria",
+    "Surrey",
+    "Burnaby",
+    "Richmond",
+    "Kelowna"
+  ],
+  "Alberta": [
+    "Calgary",
+    "Edmonton",
+    "Red Deer",
+    "Lethbridge",
+    "Medicine Hat",
+    "Grande Prairie"
+  ],
+
+  "New South Wales": [
+    "Sydney",
+    "Newcastle",
+    "Wollongong",
+    "Central Coast",
+    "Maitland",
+    "Wagga Wagga"
+  ],
+  "Victoria": [
+    "Melbourne",
+    "Geelong",
+    "Ballarat",
+    "Bendigo",
+    "Frankston",
+    "Shepparton"
+  ],
+  "Queensland": [
+    "Brisbane",
+    "Gold Coast",
+    "Townsville",
+    "Cairns",
+    "Toowoomba",
+    "Mackay"
+  ],
+  "Western Australia": [
+    "Perth",
+    "Fremantle",
+    "Bunbury",
+    "Geraldton",
+    "Kalgoorlie"
+  ],
+
+  "Bavaria": [
+    "Munich",
+    "Nuremberg",
+    "Augsburg",
+    "Regensburg",
+    "Ingolstadt",
+    "Würzburg"
+  ],
+  "Baden-Württemberg": [
+    "Stuttgart",
+    "Mannheim",
+    "Karlsruhe",
+    "Freiburg",
+    "Heidelberg"
+  ],
+  "North Rhine-Westphalia": [
+    "Cologne",
+    "Düsseldorf",
+    "Dortmund",
+    "Essen",
+    "Duisburg",
+    "Bochum"
+  ],
+  "Berlin": [
+    "Berlin City",
+    "Charlottenburg",
+    "Kreuzberg",
+    "Mitte",
+    "Prenzlauer Berg"
+  ],
+
+  "Île-de-France": [
+    "Paris",
+    "Versailles",
+    "Boulogne-Billancourt",
+    "Saint-Denis",
+    "Argenteuil"
+  ],
+  "Auvergne-Rhône-Alpes": [
+    "Lyon",
+    "Grenoble",
+    "Saint-Étienne",
+    "Annecy",
+    "Chambéry"
+  ],
+  "Provence-Alpes-Côte d'Azur": [
+    "Marseille",
+    "Nice",
+    "Toulon",
+    "Aix-en-Provence",
+    "Cannes"
+  ],
+  "Nouvelle-Aquitaine": [
+    "Bordeaux",
+    "Limoges",
+    "Poitiers",
+    "La Rochelle",
+    "Pau"
+  ],
+
+  "Tokyo": [
+    "Tokyo City",
+    "Shibuya",
+    "Shinjuku",
+    "Ikebukuro",
+    "Ginza",
+    "Harajuku"
+  ],
+  "Osaka": ["Osaka City", "Sakai", "Higashiosaka", "Toyonaka", "Suita"],
+  "Kanagawa": ["Yokohama", "Kawasaki", "Sagamihara", "Fujisawa", "Yokosuka"],
+  "Kyoto": ["Kyoto City", "Uji", "Kameoka", "Nagaokakyo", "Joyo"],
+
+  "São Paulo": [
+    "São Paulo City",
+    "Campinas",
+    "Santos",
+    "São Bernardo",
+    "Santo André"
+  ],
+  "Rio de Janeiro": [
+    "Rio City",
+    "Niterói",
+    "Duque de Caxias",
+    "Nova Iguaçu",
+    "Petrópolis"
+  ],
+  "Minas Gerais": [
+    "Belo Horizonte",
+    "Uberlândia",
+    "Contagem",
+    "Juiz de Fora",
+    "Betim"
+  ],
+  "Bahia": [
+    "Salvador",
+    "Feira de Santana",
+    "Vitória da Conquista",
+    "Camaçari",
+    "Itabuna"
+  ],
+
+  "Lazio": ["Rome", "Latina", "Guidonia", "Fiumicino", "Aprilia"],
+  "Lombardy": ["Milan", "Brescia", "Monza", "Bergamo", "Como"],
+  "Campania": ["Naples", "Salerno", "Giugliano", "Torre del Greco", "Pozzuoli"],
+  "Sicily": ["Palermo", "Catania", "Messina", "Syracu se", "Marsala"],
+
+  "Madrid": [
+    "Madrid City",
+    "Móstoles",
+    "Alcalá de Henares",
+    "Fuenlabrada",
+    "Leganés"
+  ],
+  "Catalonia": [
+    "Barcelona",
+    "L'Hospitalet",
+    "Terrassa",
+    "Badalona",
+    "Sabadell"
+  ],
+  "Andalusia": ["Seville", "Málaga", "Córdoba", "Granada", "Jerez"],
+  "Valencia": ["Valencia City", "Alicante", "Elche", "Castellón", "Torrevieja"],
+
+  "Mexico City": [
+    "Mexico City Center",
+    "Coyoacán",
+    "Tlalpan",
+    "Iztapalapa",
+    "Gustavo A. Madero"
+  ],
+  "Jalisco": [
+    "Guadalajara",
+    "Zapopan",
+    "Tlaquepaque",
+    "Tonalá",
+    "Puerto Vallarta"
+  ],
+  "Nuevo León": [
+    "Monterrey",
+    "San Nicolás",
+    "Guadalupe",
+    "Apodaca",
+    "San Pedro"
+  ],
+  "Puebla": ["Puebla City", "Tehuacán", "San Martín", "Atlixco", "Cholula"],
+
+  "Abu Dhabi": [
+    "Abu Dhabi City",
+    "Al Ain",
+    "Ruwais",
+    "Khalifa City",
+    "Yas Island"
+  ],
+  "Dubai": [
+    "Dubai City",
+    "Deira",
+    "Bur Dubai",
+    "Jumeirah",
+    "Al Barsha",
+    "Dubai Marina"
+  ],
+  "Sharjah": [
+    "Sharjah City",
+    "Kalba",
+    "Khorfakkan",
+    "Dibba Al-Hisn",
+    "Al Dhaid"
+  ],
+  "Ajman": ["Ajman City", "Al Nuaimiya", "Al Rashidiya", "Al Jurf"],
+
+  "Riyadh": [
+    "Riyadh City",
+    "Diriyah",
+    "Al Kharj",
+    "Al Majmaah",
+    "Dawadmi",
+    "Afif",
+    "Al Ghat"
+  ],
+  "Makkah": [
+    "Mecca",
+    "Jeddah",
+    "Taif",
+    "Rabigh",
+    "Khulais",
+    "Al Kamil",
+    "Al Jumum"
+  ],
+  "Madinah": [
+    "Medina",
+    "Yanbu",
+    "Al Ula",
+    "Badr",
+    "Khaybar",
+    "Al Mahd",
+    "Wadi Al-Fara"
+  ],
+  "Eastern Province": [
+    "Dammam",
+    "Khobar",
+    "Dhahran",
+    "Jubail",
+    "Qatif",
+    "Hofuf",
+    "Abqaiq"
+  ],
+  "Asir": [
+    "Abha",
+    "Khamis Mushait",
+    "Bisha",
+    "Sarat Abidah",
+    "Ahad Rafidah",
+    "Rijal Alma"
+  ],
+  "Jizan": [
+    "Jizan City",
+    "Sabya",
+    "Abu Arish",
+    "Samtah",
+    "Ahad Al Masarihah",
+    "Ad Darb"
+  ],
+  "Tabuk": ["Tabuk City", "Duba", "Tayma", "Umluj", "Al Wajh", "Haql"],
+  "Hail": [
+    "Hail City",
+    "Baqaa",
+    "Al Ghazalah",
+    "Ash Shinan",
+    "As Sulaymi",
+    "Simira"
+  ],
+  "Northern Borders": [
+    "Arar",
+    "Rafha",
+    "Turayf",
+    "Al Uwayqilah",
+    "Hazm Al Jalamid"
+  ],
+  "Najran": [
+    "Najran City",
+    "Sharurah",
+    "Hubuna",
+    "Badr Al Janoub",
+    "Yadamah",
+    "Khubash"
+  ],
+  "Al Bahah": [
+    "Al Bahah City",
+    "Baljurashi",
+    "Al Mandaq",
+    "Al Mikhwah",
+    "Qilwah",
+    "Al Aqiq"
+  ],
+  "Al Jawf": ["Sakaka", "Dumat Al Jandal", "Qurayyat", "Tabarjal", "Suwayr"],
+  "Qassim": [
+    "Buraydah",
+    "Unayzah",
+    "Ar Rass",
+    "Al Mithnab",
+    "Al Bukayriyah",
+    "Riyadh Al Khabra"
+  ],
+
+  "Central Region": [
+    "Singapore City",
+    "Bishan",
+    "Toa Payoh",
+    "Queenstown",
+    "Bukit Merah"
+  ],
+  "East Region": ["Bedok", "Tampines", "Pasir Ris", "Changi", "Simei"],
+  "North Region": [
+    "Woodlands",
+    "Yishun",
+    "Sembawang",
+    "Admiralty",
+    "Marsiling"
+  ],
+  "North-East Region": [
+    "Ang Mo Kio",
+    "Hougang",
+    "Sengkang",
+    "Punggol",
+    "Serangoon"
+  ],
+  "West Region": [
+    "Jurong",
+    "Clementi",
+    "Choa Chu Kang",
+    "Bukit Batok",
+    "Bukit Panjang"
+  ],
+
+  "default": ["Capital City", "Second City", "Third City"]
+}

@@ -1,0 +1,94 @@
+{
+  "IN": [
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal",
+    "Delhi",
+    "Jammu and Kashmir"
+  ],
+
+  "US": [
+    "California",
+    "Texas",
+    "Florida",
+    "New York",
+    "Illinois",
+    "Pennsylvania"
+  ],
+
+  "UK": ["England", "Scotland", "Wales", "Northern Ireland"],
+
+  "CA": ["Ontario", "Quebec", "British Columbia", "Alberta"],
+
+  "AU": ["New South Wales", "Victoria", "Queensland", "Western Australia"],
+
+  "DE": ["Bavaria", "Baden-Württemberg", "North Rhine-Westphalia", "Berlin"],
+
+  "FR": [
+    "Île-de-France",
+    "Auvergne-Rhône-Alpes",
+    "Provence-Alpes-Côte d'Azur",
+    "Nouvelle-Aquitaine"
+  ],
+
+  "JP": ["Tokyo", "Osaka", "Kanagawa", "Kyoto"],
+
+  "BR": ["São Paulo", "Rio de Janeiro", "Minas Gerais", "Bahia"],
+
+  "IT": ["Lazio", "Lombardy", "Campania", "Sicily"],
+
+  "ES": ["Madrid", "Catalonia", "Andalusia", "Valencia"],
+
+  "MX": ["Mexico City", "Jalisco", "Nuevo León", "Puebla"],
+
+  "AE": ["Abu Dhabi", "Dubai", "Sharjah", "Ajman"],
+
+  "SA": [
+    "Riyadh",
+    "Makkah",
+    "Madinah",
+    "Eastern Province",
+    "Asir",
+    "Jizan",
+    "Tabuk",
+    "Hail",
+    "Northern Borders",
+    "Najran",
+    "Al Bahah",
+    "Al Jawf",
+    "Qassim"
+  ],
+
+  "SG": [
+    "Central Region",
+    "East Region",
+    "North Region",
+    "North-East Region",
+    "West Region"
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "info": {
+    "name": "RWA Backend - Blockchain Integration",
+    "description": "Complete API collection for RWA tokenization backend with blockchain integration.\n\n## Setup\n1. Register admin, owner, and investor users\n2. Login to get JWT tokens\n3. Link wallets for owner and investor\n4. Follow the E2E flow folder in order\n\n## Variables\n- `baseUrl`: http://localhost:3000\n- `adminToken`: JWT from admin login\n- `ownerToken`: JWT from owner login\n- `investorToken`: JWT from investor login\n- `assetId`: Created asset MongoDB ID\n- `investorWallet`: Investor's linked wallet address",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "adminToken", "value": "" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "investorToken", "value": "" },
+    { "key": "assetId", "value": "" },
+    { "key": "investorWallet", "value": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC" },
+    { "key": "ownerWallet", "value": "0x90F79bf6EB2c4f870365E785982E1f101E93b906" },
+    { "key": "platformWallet", "value": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\",\n  \"email\": \"admin@rwa.com\",\n  \"password\": \"Admin@123\",\n  \"role\": \"admin\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Owner",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Asset\",\n  \"lastName\": \"Owner\",\n  \"email\": \"owner@rwa.com\",\n  \"password\": \"Owner@123\",\n  \"role\": \"assetOwner\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Investor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Investor\",\n  \"lastName\": \"One\",\n  \"email\": \"investor@rwa.com\",\n  \"password\": \"Investor@123\",\n  \"role\": \"investor\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('adminToken', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@rwa.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('ownerToken', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner@rwa.com\",\n  \"password\": \"Owner@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Investor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('investorToken', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investor@rwa.com\",\n  \"password\": \"Investor@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Wallet Linking",
+      "item": [
+        {
+          "name": "Get Nonce (Investor)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{investorToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/wallet/link/nonce", "host": ["{{baseUrl}}"], "path": ["api", "wallet", "link", "nonce"] }
+          }
+        },
+        {
+          "name": "Verify & Link Wallet (Investor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{investorToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/wallet/verify-and-link", "host": ["{{baseUrl}}"], "path": ["api", "wallet", "verify-and-link"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"{{investorWallet}}\",\n  \"signature\": \"<sign the nonce with the wallet private key>\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Disconnect Wallet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{investorToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/wallet/disconnect", "host": ["{{baseUrl}}"], "path": ["api", "wallet", "disconnect"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. E2E Flow - Asset → Deploy → Invest → Trade",
+      "description": "Run these requests in order to test the full blockchain flow.",
+      "item": [
+        {
+          "name": "Step 1: Owner Creates Asset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data._id) {",
+                  "  pm.collectionVariables.set('assetId', res.data._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/owner/create-asset", "host": ["{{baseUrl}}"], "path": ["api", "owner", "create-asset"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basicInfo\": {\n    \"assetName\": \"Dubai Marina Tower Unit 42\",\n    \"description\": \"Luxury apartment in Dubai Marina with full sea view\",\n    \"completeAddress\": {\n      \"streetAddress\": \"123 Marina Walk\",\n      \"country\": \"UAE\",\n      \"state\": \"Dubai\",\n      \"city\": \"Dubai Marina\",\n      \"zipCode\": \"00000\"\n    }\n  },\n  \"tokenEconomics\": {\n    \"tokenPriceUSD\": 100,\n    \"totalSupply\": 10000,\n    \"ticker\": \"DMT42\"\n  },\n  \"financialDetails\": {\n    \"totalAssetValue\": 1000000,\n    \"minimumInvestment\": 100\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Step 2: Admin Approves Asset (Deploys Token On-Chain)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/admin/asset/approve", "host": ["{{baseUrl}}"], "path": ["api", "admin", "asset", "approve"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Step 3: Check Token Info (On-Chain)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/info", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "info"] }
+          }
+        },
+        {
+          "name": "Step 4: Check Property Metadata (On-Chain)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/property", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "property"] }
+          }
+        },
+        {
+          "name": "Step 5: Check Treasury Balance (On-Chain)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/balance/{{platformWallet}}", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "balance", "{{platformWallet}}"] }
+          }
+        },
+        {
+          "name": "Step 6: Investor Buys Tokens (Primary Purchase)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{investorToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/investor/invest", "host": ["{{baseUrl}}"], "path": ["api", "investor", "invest"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\",\n  \"tokenAmount\": 100,\n  \"paymentMethod\": \"crypto_wallet\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Step 7: Check Investor Balance (On-Chain)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{investorToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/balance/{{investorWallet}}", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "balance", "{{investorWallet}}"] }
+          }
+        },
+        {
+          "name": "Step 8: Place Sell Order (Secondary Market)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{investorToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/secondary/sell", "host": ["{{baseUrl}}"], "path": ["api", "secondary", "sell"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\",\n  \"tokenAmount\": 10,\n  \"pricePerToken\": 100,\n  \"orderType\": \"LIMIT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Step 9: Place Buy Order (Triggers forcedTransfer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{investorToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/secondary/buy", "host": ["{{baseUrl}}"], "path": ["api", "secondary", "buy"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\",\n  \"tokenAmount\": 10,\n  \"pricePerToken\": 100,\n  \"orderType\": \"LIMIT\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Blockchain - Token Management (Admin)",
+      "item": [
+        {
+          "name": "Get Token Info",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/info", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "info"] }
+          }
+        },
+        {
+          "name": "Get Property Metadata",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/property", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "property"] }
+          }
+        },
+        {
+          "name": "Get Wallet Balance",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/balance/{{investorWallet}}", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "balance", "{{investorWallet}}"] }
+          }
+        },
+        {
+          "name": "Mint Tokens",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/mint", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "mint"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toWallet\": \"{{investorWallet}}\",\n  \"amount\": 500\n}"
+            }
+          }
+        },
+        {
+          "name": "Burn Tokens",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/burn", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "burn"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromWallet\": \"{{investorWallet}}\",\n  \"amount\": 50\n}"
+            }
+          }
+        },
+        {
+          "name": "Transfer Tokens (Treasury → Wallet)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/transfer", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "transfer"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toWallet\": \"{{investorWallet}}\",\n  \"amount\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "Transfer Tokens (Wallet → Wallet)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/transfer", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "transfer"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromWallet\": \"{{investorWallet}}\",\n  \"toWallet\": \"{{ownerWallet}}\",\n  \"amount\": 50\n}"
+            }
+          }
+        },
+        {
+          "name": "Freeze Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/freeze-wallet", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "freeze-wallet"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"{{investorWallet}}\",\n  \"freeze\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Unfreeze Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/freeze-wallet", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "freeze-wallet"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"{{investorWallet}}\",\n  \"freeze\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Freeze Partial Tokens",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/freeze-tokens", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "freeze-tokens"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"{{investorWallet}}\",\n  \"amount\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Unfreeze Partial Tokens",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/unfreeze-tokens", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "unfreeze-tokens"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"{{investorWallet}}\",\n  \"amount\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Pause Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/pause", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "pause"] }
+          }
+        },
+        {
+          "name": "Unpause Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/unpause", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "unpause"] }
+          }
+        },
+        {
+          "name": "Update Property Valuation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/update-valuation", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "update-valuation"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newValuation\": 1500000\n}"
+            }
+          }
+        },
+        {
+          "name": "Recover Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/blockchain/token/{{assetId}}/recover-wallet", "host": ["{{baseUrl}}"], "path": ["api", "blockchain", "token", "{{assetId}}", "recover-wallet"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lostWallet\": \"{{investorWallet}}\",\n  \"newWallet\": \"0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65\",\n  \"investorOnchainID\": \"0x73eccD6288e117cAcA738BDAD4FEC51312166C1A\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
