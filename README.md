@@ -1,6 +1,5 @@
 # Real Estate Node.js Backend
 
-
 ## Features
 - Authentication (JWT, Redis session/token cache)
 - Role-based access: admin, owner, investor
