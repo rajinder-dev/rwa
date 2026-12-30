@@ -1,7 +1,9 @@
 require("dotenv").config();
 const express = require("express");
 const { startPayoutCron } = require("./src/jobs/payoutCron");
-const { startPortfolioSnapshotCron } = require("./src/jobs/portfolioSnapshotCron");
+const {
+  startPortfolioSnapshotCron,
+} = require("./src/jobs/portfolioSnapshotCron");
 const { startStakingCron } = require("./src/jobs/stakingCron");
 const cors = require("cors");
 const path = require("path");
@@ -28,27 +30,46 @@ app.set("trust proxy", 1);
 app.use("/api/stripe", stripeRoutes);
 app.use(express.json());
 // app.use("/uploads", express.static(path.join(__dirname, "src", "uploads")));
-app.use("/uploads", express.static(
-  path.join(__dirname, "src", "uploads"),
-  // {
-  //   setHeaders: (res) => {
-  //     res.setHeader("Content-Disposition", "inline");
-  //   }
-  // }
-));
+app.use(
+  "/uploads",
+  express.static(
+    path.join(__dirname, "src", "uploads"),
+    // {
+    //   setHeaders: (res) => {
+    //     res.setHeader("Content-Disposition", "inline");
+    //   }
+    // }
+  ),
+);
 
+const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL].filter(
+  Boolean,
+); // Removes undefined if CLIENT_URL is not set
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "https://c2d19c512228.ngrok-free.app"],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: [
       "Content-Type",
       "Authorization",
       "ngrok-skip-browser-warning",
     ],
-  })
+    credentials: true,
+  }),
 );
+
+// app.use(
+//   cors({
+//     origin: ["http://localhost:3000", "https://c2d19c512228.ngrok-free.app"],
+//     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+//     allowedHeaders: [
+//       "Content-Type",
+//       "Authorization",
+//       "ngrok-skip-browser-warning",
+//     ],
+//   })
+// );
 
 const PORT = process.env.PORT || 3000;
 
