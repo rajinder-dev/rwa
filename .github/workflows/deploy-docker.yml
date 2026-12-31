@@ -48,6 +48,7 @@ jobs:
             docker rm rwa-api || true
             docker run -d \
               --name rwa-api \
+              --network rwa-net \
               --restart unless-stopped \
               --env-file "$HOME/rwa-backend/.env" \
               -p 3000:3000 \
